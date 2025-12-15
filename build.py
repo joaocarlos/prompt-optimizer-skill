@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Build script for Personal Writing Cookbook skill
+Build script for prompt-optimizer skill
 Usage: python3 build.py
 """
 
@@ -18,9 +18,11 @@ def build_skill():
     output_dir = Path("dist")
     output_dir.mkdir(exist_ok=True)
 
+    base_name = "prompt-optimizer"
+
     # Generate filename with timestamp
     timestamp = datetime.now().strftime("%Y%m%d")
-    output_file = output_dir / f"academic-writing-{timestamp}.skill"
+    output_file = output_dir / f"{base_name}-{timestamp}.skill"
 
     # Create zip (skill files are just renamed zips)
     with zipfile.ZipFile(output_file, "w", zipfile.ZIP_DEFLATED) as zipf:
@@ -35,7 +37,7 @@ def build_skill():
     print(f"   Size: {output_file.stat().st_size / 1024:.1f} KB")
 
     # Also create version without timestamp
-    latest_file = output_dir / "academic-writing.skill"
+    latest_file = output_dir / f"{base_name}.skill"
     if latest_file.exists():
         latest_file.unlink()
     import shutil
