@@ -5,14 +5,32 @@ All notable changes to the Prompt Optimizer skill will be documented in this fil
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.0.0] - 2025-12-16
+
+### Added
+
+-   **Refined terminology**: Replaced judgmental language with neutral, technical terms
+-   **Improved user experience**: More respectful and collaborative tone throughout
+
+### Changed
+
+-   **Language update**: "Underspecified" replaces previous terminology for incomplete prompts
+-   **Pattern naming**: All detection patterns now use neutral, descriptive names
+-   **Documentation alignment**: README and SKILL files updated to match new terminology
+
+### Removed
+
+-   References to "lazy" or "vague" prompts (replaced with "underspecified")
+-   Judgmental language that could feel dismissive to users
+
 ## [2.0.0] - 2025-12-15
 
 ### Added
 
--   **Proactive detection**: Skill now automatically triggers on lazy prompts without being explicitly invoked
--   **Universal lazy patterns**: Comprehensive pattern recognition across all domains
+-   **Proactive detection**: Skill now automatically triggers on underspecified prompts without being explicitly invoked
+-   **Universal patterns**: Comprehensive pattern recognition across all domains
 -   **Domain-specific detection**: Specialized patterns for images, code, writing, and research
--   **Implicit laziness detection**: Catches false precision, placeholder language, and assumed context
+-   **Implicit underspecification detection**: Catches false precision, placeholder language, and assumed context
 -   **Enhanced description**: Detailed trigger specification with concrete examples in YAML frontmatter
 -   **"When NOT to Optimize"**: Clear boundaries for when optimization is inappropriate
 -   **Advanced detection section**: Edge case handling and nuanced pattern recognition
@@ -20,8 +38,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
--   **Complete refocus**: From reactive optimization tool to proactive lazy prompt detector
--   **Description enhancement**: From general optimization to specific lazy pattern detection with examples
+-   **Complete refocus**: From reactive optimization tool to proactive underspecified prompt detector
+-   **Description enhancement**: From general optimization to specific underspecification detection with examples
 -   **Triggering mechanism**: Now automatic rather than requiring explicit request
 -   **Examples structure**: More comprehensive before/after transformations
 -   **Methodology emphasis**: Clearer 3-step process with domain-specific guides
@@ -35,7 +53,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
--   Triggering reliability: Now activates consistently on lazy prompts
+-   Triggering reliability: Now activates consistently on underspecified prompts
 -   Domain coverage: Explicitly covers all domains (not just some)
 -   Context efficiency: Better token usage while maintaining comprehensive guidance
 
@@ -55,52 +73,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Notes
 
 -   Reactive approach: Required explicit user request
--   General optimization: Not specifically focused on lazy prompt detection
+-   General optimization: Not specifically focused on underspecified prompt detection
 -   Solid foundation but lacked proactive triggering
-
----
-
-## Version Comparison
-
-| Feature             | v1.0                 | v2.0                        |
-| ------------------- | -------------------- | --------------------------- |
-| Primary Focus       | General optimization | Lazy prompt detection       |
-| Triggering          | Manual (reactive)    | Automatic (proactive)       |
-| Word Count          | ~2,600               | 1,913 (more efficient)      |
-| Pattern Recognition | Basic                | Comprehensive + advanced    |
-| Description Detail  | Good                 | Excellent (with examples)   |
-| Domain Coverage     | Implicit             | Explicit across ALL domains |
-| Best For            | Explicit requests    | Automatic improvement       |
-
----
-
-## Planned for [2.1.0]
-
-### Under Consideration
-
--   Output format template (for consistency)
--   Common pitfalls section (if users make frequent mistakes)
--   Enhanced pattern detection based on user feedback
--   Version history in skill body
-
-### To Evaluate
-
--   User feedback from real-world usage
--   Pattern detection accuracy
--   False positive rate
--   Domain coverage gaps
-
----
-
-## Planned for [3.0.0]
-
-### Long-term Vision
-
--   Learning from user's successful prompts
--   Industry-specific optimization templates
--   A/B testing and comparison framework
--   Prompt version history and iteration tracking
--   Integration with prompt libraries
 
 ---
 
@@ -138,11 +112,9 @@ Each release includes:
 For questions, issues, or feature requests:
 
 -   Open an issue on GitHub
--   Check documentation in `docs/` folder
 -   Review existing issues for solutions
 
 ---
 
+[3.0.0]: https://github.com/yourusername/prompt-optimizer/releases/tag/v3.0.0
 [2.0.0]: https://github.com/yourusername/prompt-optimizer/releases/tag/v2.0.0
-[2.1.0]: https://github.com/yourusername/prompt-optimizer/milestone/1
-[3.0.0]: https://github.com/yourusername/prompt-optimizer/milestone/2
