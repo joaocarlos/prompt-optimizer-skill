@@ -1,110 +1,183 @@
 # Claude Prompt Optimizer Skill
 
-> Universal vague prompt detector for Claude AI that automatically transforms vague prompts into precise, production-ready specifications.
+> Interpreter that enhances underspecified prompts before execution, producing better outputs directly.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-111827?style=for-the-badge&logo=github)](https://opensource.org/licenses/MIT)
-[![Version](https://img.shields.io/badge/Version-2.0-2563EB?style=for-the-badge)](https://github.com/joaocarlos/prompt-optimizer-skill/releases)
+[![Version](https://img.shields.io/badge/Version-3.0-2563EB?style=for-the-badge)](https://github.com/joaocarlos/prompt-optimizer-skill/releases)
 [![Claude Skill](https://img.shields.io/badge/Claude_Skill-7C3AED?style=for-the-badge&logo=anthropic)](https://claude.ai)
 
 ## What It Does
 
-Prompt Optimizer automatically detects when you're giving vague, underspecified prompts to Claude and transforms them into detailed, effective specifications—without you having to ask.
+Prompt Optimizer works as a silent preprocessing layer that analyzes your input, infers missing context and specifications, then executes an enhanced version to produce better results directly.
 
 **Example:**
 
--   😴 **You type**: "Create an image of a sunset"
--   ⚡ **Skill optimizes**: "Create a dramatic landscape photograph of a golden hour sunset over coastal cliffs, featuring wispy clouds catching orange-red light, rugged foreground with wild grass, calm ocean to horizon, rule of thirds composition, photorealistic style, 8K resolution, wide-angle lens (24mm), f/8 for deep focus, cinematic color grading"
+- **You say**: "Draft an article outline based on project specifications"
+- **Claude delivers**: A detailed hierarchical outline with section descriptions, key points, logical flow, and estimated proportions - not a lecture about prompt quality
+
+The skill optimizes *by interpreting and executing*, not by outputting optimized prompt text.
 
 ## Key Features
 
--   ✅ **Automatic detection** - Triggers on lazy prompts without being asked
--   ✅ **Universal coverage** - Works across all domains (images, code, writing, research, video, data analysis)
--   ✅ **Proactive improvement** - Catches vague prompts before you waste time with poor results
--   ✅ **Context-aware** - Adapts to your expertise level and preferences
--   ✅ **Production-ready output** - Generates copy-paste ready prompts for any AI system
+- **Silent preprocessing** - Enhances your input without interrupting workflow
+- **Direct results** - Outputs the actual result, not meta-commentary about prompts
+- **Context-aware** - Uses project files, conversation history, and domain knowledge
+- **Transparent when needed** - Briefly states interpretation for course-correction
+- **Universal coverage** - Works across writing, code, research, planning, and more
 
 ## Installation
 
-### Step 1: Download
+### Claude Desktop
 
-[Download prompt-optimizer.skill](https://github.com/joaocarlos/prompt-optimizer-skill/releases/latest/download/prompt-optimizer.skill)
+1. [Download prompt-optimizer.skill](https://github.com/joaocarlos/prompt-optimizer-skill/releases/latest/download/prompt-optimizer.skill) from the latest release
+2. Open Claude Desktop
+3. Go to **Settings > Skills**
+4. Click **Upload skill**
+5. Select the downloaded `prompt-optimizer.skill` file
+6. Confirm installation
 
-### Step 2: Install in Claude
+### Claude Code
 
-1. Open [Claude](https://claude.ai)
-2. Go to Settings → Skills
-3. Click "Upload skill"
-4. Select the downloaded `prompt-optimizer.skill` file
-5. Confirm installation
+**User-level** (applies to all projects):
 
-### Step 3: Use
+```bash
+cp -r skill ~/.claude/skills/prompt-optimizer
+```
 
-Just write prompts naturally. The skill automatically detects and improves lazy prompts.
+**Project-level** (applies to current project only):
 
-## Usage Examples
-
-### Image Generation
-
-**Before**: "Generate a cyberpunk city"  
-**After**: Complete prompt with neon-lit megastructures, color palette, composition, technical specs, and atmospheric effects
-
-### Code Generation
-
-**Before**: "Write a REST API"  
-**After**: FastAPI specification with endpoints, authentication, error handling, database, testing, and documentation
-
-### Writing
-
-**Before**: "Blog about climate change"  
-**After**: Structured 1,500-word feature article with lede, audience, tone, structure, research requirements, and SEO optimization
+```bash
+cp -r skill .claude/skills/prompt-optimizer
+```
 
 ## How It Works
 
-The skill detects these lazy patterns automatically:
+### The 4-Step Process
 
--   Missing specificity ("Create an image")
--   Vague adjectives ("Make it professional")
--   No context or constraints ("Write a blog post")
--   Missing success criteria ("Build a website")
--   Ambiguous scope ("Help me with X")
+1. **Analyze** - Scan input for missing specifications (format, depth, audience, purpose, tone, constraints)
+2. **Infer** - Make intelligent assumptions based on context clues and domain conventions
+3. **Execute** - Process as if you had provided all specifications
+4. **Clarify** - Briefly state interpretation when it would help (optional)
 
-Then transforms them using domain-specific optimization:
+### When It Applies
 
--   **Images/Video**: Subject, environment, composition, style, technical specs
--   **Code**: Language, functionality, architecture, quality, security
--   **Writing**: Audience, purpose, structure, tone, style
--   **Research**: Scope, methodology, sources, analysis, conclusions
+**Applies to tasks that:**
 
-## What Makes This Different
+- Lack specificity about format, structure, or depth
+- Miss context about audience or purpose
+- Use general terms that could mean many things
+- Would benefit from reasonable assumptions
 
-Unlike other prompt optimizers:
+**Does NOT apply to:**
 
--   **Proactive**: Triggers automatically, not just when asked
--   **Universal**: Works on all domains, not specialized
--   **Integrated**: Native Claude skill, no external tools needed
--   **Smart**: Leverages Claude's memory for personalization
--   **Lightweight**: Self-contained, no dependencies
+- Simple factual questions
+- Already well-specified prompts
+- Exploratory/brainstorming tasks
+- Cases where minimal interpretation is preferred
+
+## Usage Examples
+
+### Writing Task
+
+**You say**: "Draft an article outline based on project specifications"
+
+**Claude responds**:
+
+```text
+Interpreting this as a detailed hierarchical outline with section descriptions,
+key points, and logical flow.
+
+## Article Outline: [Title]
+
+### 1. Introduction (10%)
+- Hook: [specific angle]
+- Context: [background]
+- Thesis: [main argument]
+...
+```
+
+### Code Task
+
+**You say**: "Create a function to process the data"
+
+**Claude responds**:
+
+```text
+Interpreting this as a Python function matching your project's style, with
+type hints, error handling, and documentation.
+```
+
+```python
+def process_data(records: list[dict]) -> ProcessedResult:
+    """Process raw records into analyzed format."""
+    ...
+```
+
+### When NOT Applied
+
+**You say**: "What's the difference between TCP and UDP?"
+
+**Claude responds** (directly, no interpretation prefix):
+
+```text
+TCP is connection-oriented and guarantees delivery through acknowledgments.
+UDP is connectionless and faster but doesn't guarantee delivery...
+```
+
+## Domain-Specific Defaults
+
+| Domain | Default Inferences |
+|--------|-------------------|
+| **Writing** | Length matches complexity, clear sections, professional tone, knowledgeable audience |
+| **Code** | Infer language from context, follow codebase conventions, include error handling and types |
+| **Research** | Comprehensive depth, cite evidence, executive summary + findings + conclusions |
+| **Planning** | Cover immediate + long-term, structured phases, actionable steps, acknowledge tradeoffs |
+
+## Calibration
+
+### Infer More When
+
+- Input is very short for a complex task
+- Task type has clear professional standards
+- Previous context suggests comprehensive outputs wanted
+
+### Infer Less When
+
+- User has been very specific previously
+- Task is exploratory or creative
+- User says "quick" or "brief"
+
+### Ask Instead When
+
+- Critical ambiguity that could waste significant effort
+- Multiple valid interpretations with very different outputs
+- Missing information that can't be reasonably inferred
 
 ## Version History
 
-### v2.0 (Current)
+### v3.0 (Current)
 
--   Proactive lazy prompt detection
--   Universal domain coverage
--   Automatic triggering with comprehensive patterns
--   Enhanced description for better trigger accuracy
--   3 comprehensive examples (image, code, writing)
+- Complete redesign as silent preprocessing interpreter
+- Produces results directly instead of outputting optimized prompts
+- Context-aware inference using project files and conversation history
+- Optional interpretation statements for transparency
+- Calibration guidelines for when to infer more/less
+
+### v2.0
+
+- Proactive prompt detection
+- Universal domain coverage
+- Automatic triggering
 
 ### v1.0
 
--   Initial release
+- Initial release
 
 ## Compatibility
 
--   **Platform**: Claude (all tiers)
--   **Format**: Standard Claude Skill (.skill file)
--   **Dependencies**: None (self-contained)
--   **Size**: ~1,900 words (~3KB)
+- **Platform**: Claude Code, Claude.ai (with skills support)
+- **Format**: Standard Claude Skill (SKILL.md)
+- **Dependencies**: None (self-contained)
 
 ## Contributing
 
@@ -123,43 +196,10 @@ Found a bug or have a suggestion? [Open an issue](https://github.com/joaocarlos/
 
 MIT License - see [LICENSE](LICENSE) for details.
 
-**TL;DR**: Free to use, modify, and distribute. Commercial use allowed.
-
 ## Author
 
-Created by João Carlos N. Bittencourt - [GitHub](https://github.com/joaocarlos)
-
-## Acknowledgments
-
--   Built using [Claude's skill-creator](https://claude.ai) framework
--   Inspired by the prompt engineering community
--   Thanks to all contributors and users
-
-## Support
-
--   **Issues**: [GitHub Issues](https://github.com/joaocarlos/prompt-optimizer-skill/issues)
--   **Discussions**: [GitHub Discussions](https://github.com/joaocarlos/prompt-optimizer-skill/discussions)
-
-<!-- ## Roadmap
-
-Planned for v2.1:
-
--   [ ] Output format consistency improvements
--   [ ] Common pitfalls guide
--   [ ] Enhanced pattern detection
--   [ ] User feedback integration
-
-Planned for v3.0:
-
--   [ ] Learning from successful prompts
--   [ ] Domain-specific template library
--   [ ] A/B testing suggestions
--   [ ] Prompt versioning -->
-
-## Star History
-
-If you find this useful, please star the repository! ⭐
+Created by Joao Carlos N. Bittencourt - [GitHub](https://github.com/joaocarlos)
 
 ---
 
-**Ready to start?** [Download](https://github.com/joaocarlos/prompt-optimizer-skill/releases/latest) and stop writing lazy prompts today.
+**Ready to start?** Copy the skill to your Claude skills directory and get better outputs automatically.
